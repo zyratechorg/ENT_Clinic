@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Portal Dashboard | Meridian ENT Clinic</title>
+  <meta name="description" content="Meridian ENT Patient Portal Dashboard: Book appointments, view active prescriptions, and access audiograms, endoscopy, and lab reports." />
+  <link rel="icon" type="image/svg+xml" href="assets/newimage/favicon.svg" />
+  <script>
+    (function() {
+      var theme = localStorage.getItem('meridian_theme') || 'light';
+      var dir = localStorage.getItem('meridian_dir') || 'ltr';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('dir', dir);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- DASHBOARD SIDEBAR -->
+    <aside class="dash-sidebar" id="dashSidebar">
+      <a href="index.html" class="sidebar-header" title="Return to Home Page">
+        <div class="logo-icon" style="width:36px; height:36px;">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9.5 6.8A10.8 10.8 0 0 1 22.5 6.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.85"/><path d="M9.5 25.2A10.8 10.8 0 0 0 22.5 25.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.85"/><path d="M6.2 11.2C4.2 14 4.2 18 6.2 20.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M25.8 11.2C27.8 14 27.8 18 25.8 20.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M16 9.5L17.7 14.3L22.5 16L17.7 17.7L16 22.5L14.3 17.7L9.5 16L14.3 14.3Z" fill="#FFFFFF"/><circle cx="16" cy="16" r="1.7" fill="currentColor"/></svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name" style="color:var(--ivory-100); font-size:1.2rem;">MERIDIAN ENT</span>
+        </div>
+      </a>
+
+      <ul class="sidebar-menu">
+        <li>
+          <button type="button" class="menu-item-btn js-dash-nav active" data-view="overview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span>Overview</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="menu-item-btn js-dash-nav" data-view="sessions">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span>Appointments</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="menu-item-btn js-dash-nav" data-view="homework">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span>Prescriptions</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="menu-item-btn js-dash-nav" data-view="attendance">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            <span>Visit History</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="menu-item-btn js-dash-nav" data-view="reports">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+            <span>Diagnostic Reports</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="menu-item-btn js-dash-nav" data-view="payments">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+            <span>Billing &amp; Insurance</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="menu-item-btn js-dash-nav" data-view="notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span>Notifications</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="menu-item-btn js-dash-nav" data-view="profile">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Patient Profile</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="menu-item-btn js-dash-nav" data-view="support">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <span>Help &amp; Support</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn-signout" onclick="window.location.href='index.html'">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- DASHBOARD MAIN AREA -->
+    <main class="dash-main">
+      
+      <!-- TOPBAR -->
+      <header class="dash-topbar">
+        <div class="topbar-left">
+          <button class="dash-menu-toggle" id="dashMenuToggle" aria-label="Toggle Navigation">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <h1 class="dash-page-title" id="dashPageTitle">Patient Dashboard Overview</h1>
+        </div>
+
+        <div class="topbar-right">
+          <button class="icon-badge-btn js-dash-nav" data-view="notifications" aria-label="Notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span class="badge-dot" id="unreadNotifBadge"></span>
+          </button>
+
+          <div class="control-pill">
+            <button type="button" class="icon-circle-btn js-dash-theme" aria-label="Toggle Theme"></button>
+            <button type="button" class="icon-circle-btn js-dash-rtl" aria-label="Toggle Direction"></button>
+          </div>
+
+          <div class="user-profile-badge js-dash-nav" data-view="profile" style="cursor:pointer;">
+            <img src="assets/newimage/9.jpg" alt="Sarah Morgan" class="user-avatar" />
+            <div class="user-info">
+              <span class="user-name">Sarah Morgan</span>
+              <span class="user-child">Patient ID: #ENT-4092</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENT AREA -->
+      <div class="dash-content">
+        
+        <!-- 01. OVERVIEW VIEW -->
+        <section class="dash-view active" id="view-overview">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:16px;">
+            <div>
+              <h2 style="font-family:var(--font-heading); font-size:1.8rem;">Welcome back, Sarah 👋</h2>
+              <p style="color:var(--text-muted);">Here is your ENT care summary, upcoming appointments, prescriptions, and lab reports.</p>
+            </div>
+            <button type="button" class="btn btn-primary js-dash-book-btn">+ Book New Appointment</button>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div>
+                <span class="kpi-label">Upcoming Visits</span>
+                <div class="kpi-val">2</div>
+                <span class="kpi-sub">Next: Nov 18 • 10:30 AM</span>
+              </div>
+              <div class="kpi-icon coral">📅</div>
+            </div>
+
+            <div class="kpi-card">
+              <div>
+                <span class="kpi-label">Active Prescriptions</span>
+                <div class="kpi-val">2</div>
+                <span class="kpi-sub">1 refill available</span>
+              </div>
+              <div class="kpi-icon emerald">💊</div>
+            </div>
+
+            <div class="kpi-card">
+              <div>
+                <span class="kpi-label">Diagnostic Reports</span>
+                <div class="kpi-val">3</div>
+                <span class="kpi-sub">Ready to view / download</span>
+              </div>
+              <div class="kpi-icon navy">🩺</div>
+            </div>
+
+            <div class="kpi-card">
+              <div>
+                <span class="kpi-label">Care Plan Status</span>
+                <div class="kpi-val">98%</div>
+                <span class="kpi-sub">Sinus &amp; Hearing Follow-Up</span>
+              </div>
+              <div class="kpi-icon amber">📋</div>
+            </div>
+          </div>
+
+          <!-- Next Appointment & Recovery Metrics -->
+          <div class="grid-2" style="margin-bottom:32px;">
+            
+            <!-- Next Appointment Panel -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3 class="card-title" style="font-size:1.3rem;">Next ENT Appointment</h3>
+                <span class="status-badge status-confirmed">Confirmed</span>
+              </div>
+              <div style="background:var(--bg-secondary); padding:20px; border-radius:var(--radius-sm); margin-bottom:20px;">
+                <div style="font-family:var(--font-heading); font-size:1.5rem; color:var(--coral-500); margin-bottom:4px;">Wednesday, Nov 18 • 10:30 AM</div>
+                <div style="font-weight: 550; font-size:1.05rem;">Otology &amp; Audiometry Follow-Up</div>
+                <div style="color:var(--text-muted); font-size:0.9rem; margin-top:4px;">Attending Physician: Dr. Maya Chen, MD</div>
+              </div>
+              <div style="display:flex; gap:12px;">
+                <button class="btn btn-navy js-dash-nav" data-view="sessions" style="flex:1;">Manage Appointments</button>
+                <button class="btn btn-secondary js-dash-book-btn">Reschedule</button>
+              </div>
+            </div>
+
+            <!-- Clinical Health Indicators -->
+            <div class="card">
+              <h3 class="card-title" style="font-size:1.3rem; margin-bottom:20px;">ENT Recovery &amp; Screening Metrics <span style="font-size:0.75rem; color:var(--text-muted); font-weight:normal;">(Latest)</span></h3>
+              <div class="progress-bar-group">
+                <div class="progress-item">
+                  <div class="progress-header"><span>Bilateral Hearing Threshold</span><span>94%</span></div>
+                  <div class="progress-track"><div class="progress-fill" style="width:94%; background:#10B981;"></div></div>
+                </div>
+                <div class="progress-item">
+                  <div class="progress-header"><span>Sinus Airway Patency</span><span>82%</span></div>
+                  <div class="progress-track"><div class="progress-fill" style="width:82%;"></div></div>
+                </div>
+                <div class="progress-item">
+                  <div class="progress-header"><span>Medication Adherence</span><span>90%</span></div>
+                  <div class="progress-track"><div class="progress-fill" style="width:90%; background:#10B981;"></div></div>
+                </div>
+                <div class="progress-item">
+                  <div class="progress-header"><span>Vocal Fold Clarity</span><span>96%</span></div>
+                  <div class="progress-track"><div class="progress-fill" style="width:96%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Latest Doctor Consultation Note -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <h3 class="card-title" style="font-size:1.3rem;">Latest Doctor Consultation Note</h3>
+              <button class="btn btn-secondary js-dash-nav" data-view="reports" style="padding:6px 16px; font-size:0.85rem;">View Diagnostic Reports →</button>
+            </div>
+            <div style="display:flex; gap:16px; align-items:flex-start; background:var(--bg-secondary); padding:20px; border-radius:var(--radius-sm);">
+              <img src="assets/newimage/15.jpg" alt="Dr. Maya Chen" style="width:48px; height:48px; border-radius:50%; object-fit:cover;" />
+              <div>
+                <div style="display:flex; gap:10px; align-items:center; margin-bottom:4px;">
+                  <strong style="font-size:0.95rem;">Dr. Maya Chen, MD</strong>
+                  <span style="font-size:0.8rem; color:var(--text-muted);">Nov 05 • Otology &amp; Audiology</span>
+                </div>
+                <p style="font-size:0.9rem; color:var(--text-primary); font-style:italic;">"Tympanic membranes intact and clear bilaterally after microsuction. Pure-tone audiogram normal across speech frequencies. Continue Fluticasone nasal spray once daily."</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02. APPOINTMENTS VIEW -->
+        <section class="dash-view" id="view-sessions">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:16px;">
+            <div>
+              <h2 style="font-family:var(--font-heading); font-size:1.8rem;">Appointments &amp; Schedule</h2>
+              <p style="color:var(--text-muted);">Book new ENT consultations, view upcoming visits, and review past appointments.</p>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+              <div class="filter-tabs" style="margin:0;">
+                <button class="tab-btn js-session-filter active" data-filter="all">All Visits</button>
+                <button class="tab-btn js-session-filter" data-filter="upcoming">Upcoming</button>
+                <button class="tab-btn js-session-filter" data-filter="completed">Completed</button>
+              </div>
+              <button type="button" class="btn btn-primary js-dash-book-btn" style="padding:8px 18px; font-size:0.88rem;">+ Book Appointment</button>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>ENT Department</th>
+                  <th>Specialist</th>
+                  <th>Visit Type</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="js-session-row" data-status="upcoming">
+                  <td><strong>Wed, Nov 18 • 10:30 AM</strong></td>
+                  <td>Otology &amp; Audiometry</td>
+                  <td>Dr. Maya Chen, MD</td>
+                  <td>In-Clinic</td>
+                  <td><span class="status-badge status-confirmed">Confirmed</span></td>
+                  <td><button class="btn btn-secondary" style="padding:4px 12px; font-size:0.8rem;" onclick="alert('Appointment confirmed for Wed, Nov 18 at 10:30 AM.')">Details</button></td>
+                </tr>
+                <tr class="js-session-row" data-status="upcoming">
+                  <td><strong>Tue, Nov 24 • 02:15 PM</strong></td>
+                  <td>Rhinology &amp; Sinus Review</td>
+                  <td>Dr. Daniel Brooks, MD</td>
+                  <td>Telehealth Video</td>
+                  <td><span class="status-badge status-confirmed">Confirmed</span></td>
+                  <td><button class="btn btn-secondary" style="padding:4px 12px; font-size:0.8rem;" onclick="alert('Telehealth video link will activate 10 minutes before your visit.')">Video Link</button></td>
+                </tr>
+                <tr class="js-session-row" data-status="completed">
+                  <td><strong>Thu, Nov 05 • 11:00 AM</strong></td>
+                  <td>Ear Microsuction &amp; Hearing</td>
+                  <td>Dr. Maya Chen, MD</td>
+                  <td>In-Clinic</td>
+                  <td><span class="status-badge status-completed">Completed</span></td>
+                  <td><button class="btn btn-secondary js-dash-nav" data-view="reports" style="padding:4px 12px; font-size:0.8rem;">Report</button></td>
+                </tr>
+                <tr class="js-session-row" data-status="completed">
+                  <td><strong>Mon, Oct 19 • 09:30 AM</strong></td>
+                  <td>Flexible Nasal Endoscopy</td>
+                  <td>Dr. Daniel Brooks, MD</td>
+                  <td>In-Clinic</td>
+                  <td><span class="status-badge status-completed">Completed</span></td>
+                  <td><button class="btn btn-secondary js-dash-nav" data-view="reports" style="padding:4px 12px; font-size:0.8rem;">Report</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 03. PRESCRIPTIONS VIEW -->
+        <section class="dash-view" id="view-homework">
+          <div style="margin-bottom:24px;">
+            <h2 style="font-family:var(--font-heading); font-size:1.8rem;">Prescriptions &amp; Medications</h2>
+            <p style="color:var(--text-muted);">View active ENT prescriptions, dosage instructions, prescribing doctor, and request pharmacy refills.</p>
+          </div>
+
+          <div class="table-container">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>Medication</th>
+                  <th>Dosage &amp; Instructions</th>
+                  <th>Prescribed By</th>
+                  <th>Status</th>
+                  <th>Pharmacy</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Fluticasone Propionate 50mcg</strong></td>
+                  <td>2 sprays each nostril once daily</td>
+                  <td>Dr. Daniel Brooks, MD</td>
+                  <td><span class="status-badge status-in-progress">Active • 2 Refills</span></td>
+                  <td>CVS Pharmacy #0412</td>
+                  <td><button class="btn btn-primary js-mark-complete" style="padding:4px 12px; font-size:0.8rem;">Request Refill</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Azelastine Nasal Spray 0.1%</strong></td>
+                  <td>1 spray each nostril twice daily</td>
+                  <td>Dr. Daniel Brooks, MD</td>
+                  <td><span class="status-badge status-needs-review">Low Supply</span></td>
+                  <td>CVS Pharmacy #0412</td>
+                  <td><button class="btn btn-primary js-mark-complete" style="padding:4px 12px; font-size:0.8rem;">Request Refill</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Ciprofloxacin / Dexamethasone</strong></td>
+                  <td>4 drops affected ear twice daily (7 days)</td>
+                  <td>Dr. Maya Chen, MD</td>
+                  <td><span class="status-badge status-completed">Completed Course</span></td>
+                  <td>Walgreens #1180</td>
+                  <td><button class="btn btn-secondary" disabled style="padding:4px 12px; font-size:0.8rem; opacity:0.6;">Completed ✓</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Omeprazole 20mg (LPR Reflux)</strong></td>
+                  <td>1 capsule daily before breakfast</td>
+                  <td>Dr. Priya Shah, MD</td>
+                  <td><span class="status-badge status-completed">Refill Sent</span></td>
+                  <td>CVS Pharmacy #0412</td>
+                  <td><button class="btn btn-secondary" disabled style="padding:4px 12px; font-size:0.8rem; opacity:0.6;">Requested ✓</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 04. VISIT HISTORY VIEW -->
+        <section class="dash-view" id="view-attendance">
+          <div style="margin-bottom:24px;">
+            <h2 style="font-family:var(--font-heading); font-size:1.8rem;">Clinical Visit History</h2>
+            <p style="color:var(--text-muted);">Completed clinic consultations, diagnostic screenings, and follow-up schedule for Sarah Morgan.</p>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:32px;">
+            <div class="card" style="text-align:center;">
+              <div style="font-size:0.8rem; color:var(--text-muted); font-weight: 550;">COMPLETED VISITS</div>
+              <div style="font-family:var(--font-heading); font-size:2.4rem; color:var(--coral-500);">6</div>
+              <span style="font-size:0.8rem; color:#10B981;">100% on-time check-ins</span>
+            </div>
+            <div class="card" style="text-align:center;">
+              <div style="font-size:0.8rem; color:var(--text-muted); font-weight: 550;">DIAGNOSTIC EXAMS</div>
+              <div style="font-family:var(--font-heading); font-size:2.4rem; color:var(--text-primary);">3</div>
+              <span style="font-size:0.8rem; color:#10B981;">Audiogram, Endoscopy, Allergy</span>
+            </div>
+            <div class="card" style="text-align:center;">
+              <div style="font-size:0.8rem; color:var(--text-muted); font-weight: 550;">NEXT FOLLOW-UP</div>
+              <div style="font-family:var(--font-heading); font-size:2.4rem; color:var(--coral-500);">Nov 18</div>
+              <span style="font-size:0.8rem; color:var(--text-muted);">10:30 AM • Dr. Maya Chen</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" style="font-size:1.3rem; margin-bottom:16px;">November 2026 Appointment Calendar</h3>
+            <div class="calendar-grid">
+              <div class="calendar-day-head">Mon</div>
+              <div class="calendar-day-head">Tue</div>
+              <div class="calendar-day-head">Wed</div>
+              <div class="calendar-day-head">Thu</div>
+              <div class="calendar-day-head">Fri</div>
+              <div class="calendar-day-head">Sat</div>
+              <div class="calendar-day-head">Sun</div>
+
+              <div class="calendar-cell">2</div>
+              <div class="calendar-cell">3</div>
+              <div class="calendar-cell">4</div>
+              <div class="calendar-cell present">5<br/><span style="font-size:0.65rem;">✓ ENT</span></div>
+              <div class="calendar-cell">6</div><div class="calendar-cell">7</div><div class="calendar-cell">8</div>
+
+              <div class="calendar-cell">9</div>
+              <div class="calendar-cell">10</div>
+              <div class="calendar-cell">11</div>
+              <div class="calendar-cell">12</div>
+              <div class="calendar-cell">13</div><div class="calendar-cell">14</div><div class="calendar-cell">15</div>
+
+              <div class="calendar-cell">16</div>
+              <div class="calendar-cell">17</div>
+              <div class="calendar-cell rescheduled">18<br/><span style="font-size:0.65rem;">⏰ 10:30</span></div>
+              <div class="calendar-cell">19</div>
+              <div class="calendar-cell">20</div><div class="calendar-cell">21</div><div class="calendar-cell">22</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05. DOCTOR CONSULTATION NOTES VIEW -->
+        <section class="dash-view" id="view-notes">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:16px;">
+            <div>
+              <h2 style="font-family:var(--font-heading); font-size:1.8rem;">Doctor Consultation Notes</h2>
+              <p style="color:var(--text-muted);">Clinical summaries from your Meridian ENT specialists.</p>
+            </div>
+            <div class="filter-tabs" style="margin:0;">
+              <button class="tab-btn js-note-filter active" data-subject="all">All Notes</button>
+              <button class="tab-btn js-note-filter" data-subject="ear">Otology</button>
+              <button class="tab-btn js-note-filter" data-subject="nose">Rhinology</button>
+              <button class="tab-btn js-note-filter" data-subject="throat">Laryngology</button>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:20px;">
+            <div class="card js-note-card" data-subject="ear">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <img src="assets/newimage/15.jpg" alt="Dr. Maya Chen" style="width:44px; height:44px; border-radius:50%; object-fit:cover;" />
+                  <div>
+                    <strong style="font-size:1rem;">Dr. Maya Chen, MD</strong> — <span style="color:var(--coral-500); font-weight: 550;">Otology &amp; Audiology</span>
+                  </div>
+                </div>
+                <span style="font-size:0.8rem; color:var(--text-muted);">Nov 05, 2026</span>
+              </div>
+              <p style="color:var(--text-primary); font-size:0.95rem; line-height:1.6;">"Bilateral ear canals cleared via gentle microsuction. Tympanic membranes intact with normal mobility on tympanometry. Pure-tone audiometry thresholds within normal limits."</p>
+            </div>
+
+            <div class="card js-note-card" data-subject="nose">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <img src="assets/newimage/12.jpg" alt="Dr. Daniel Brooks" style="width:44px; height:44px; border-radius:50%; object-fit:cover;" />
+                  <div>
+                    <strong style="font-size:1rem;">Dr. Daniel Brooks, MD</strong> — <span style="color:var(--coral-500); font-weight: 550;">Rhinology &amp; Sinus</span>
+                  </div>
+                </div>
+                <span style="font-size:0.8rem; color:var(--text-muted);">Oct 19, 2026</span>
+              </div>
+              <p style="color:var(--text-primary); font-size:0.95rem; line-height:1.6;">"Flexible nasal endoscopy shows mild inferior turbinate hypertrophy without nasal polyps. Continue daily saline irrigation and Fluticasone nasal spray."</p>
+            </div>
+
+            <div class="card js-note-card" data-subject="throat">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <img src="assets/newimage/19.jpg" alt="Dr. Priya Shah" style="width:44px; height:44px; border-radius:50%; object-fit:cover;" />
+                  <div>
+                    <strong style="font-size:1rem;">Dr. Priya Shah, MD</strong> — <span style="color:var(--coral-500); font-weight: 550;">Laryngology &amp; Voice</span>
+                  </div>
+                </div>
+                <span style="font-size:0.8rem; color:var(--text-muted);">Oct 04, 2026</span>
+              </div>
+              <p style="color:var(--text-primary); font-size:0.95rem; line-height:1.6;">"Vocal folds symmetric with smooth mucosal wave on videostroboscopy. Mild posterior laryngeal erythema consistent with reflux. Recommended hydration and Omeprazole 20mg."</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06. DIAGNOSTIC REPORTS VIEW -->
+        <section class="dash-view" id="view-reports">
+          <div style="margin-bottom:24px;">
+            <h2 style="font-family:var(--font-heading); font-size:1.8rem;">Diagnostic &amp; Lab Reports</h2>
+            <p style="color:var(--text-muted);">Access your audiograms, nasal endoscopy findings, and allergy test reports.</p>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <span class="status-badge status-completed" style="margin-bottom:12px;">Audiology Report</span>
+              <h3 class="card-title">Pure-Tone Audiogram &amp; Tymp</h3>
+              <p class="card-desc" style="margin-bottom:20px;">Complete bilateral hearing threshold evaluation (250 Hz – 8000 Hz) and middle-ear compliance test.</p>
+              <button class="btn btn-navy js-view-report" data-report="Pure-Tone Audiogram &amp; Tympanometry" data-doctor="Dr. Maya Chen, MD" data-date="Nov 05, 2026" data-summary="<strong>Finding:</strong> Normal bilateral hearing sensitivity (10–15 dB HL across all speech frequencies). Type A tympanograms bilaterally indicating healthy middle-ear pressure. Word recognition score: 100%." style="width:100%; margin-top:auto;">View Report →</button>
+            </div>
+
+            <div class="card">
+              <span class="status-badge status-completed" style="margin-bottom:12px;">Endoscopy Report</span>
+              <h3 class="card-title">Flexible Nasal Endoscopy</h3>
+              <p class="card-desc" style="margin-bottom:20px;">4K fiberoptic evaluation of nasal septum, turbinates, and osteomeatal sinus drainage complexes.</p>
+              <button class="btn btn-navy js-view-report" data-report="Flexible Nasal Endoscopy Report" data-doctor="Dr. Daniel Brooks, MD" data-date="Oct 19, 2026" data-summary="<strong>Finding:</strong> Midline nasal septum with mild bilateral turbinate edema. Middle meatus clear with no purulence or nasal polyps observed. Responds well to topical steroid spray." style="width:100%; margin-top:auto;">View Report →</button>
+            </div>
+
+            <div class="card">
+              <span class="status-badge status-completed" style="margin-bottom:12px;">Allergy &amp; Lab Panel</span>
+              <h3 class="card-title">Environmental Allergy Panel</h3>
+              <p class="card-desc" style="margin-bottom:20px;">Targeted IgE screening for seasonal pollen, dust mites, mold spores, and pet dander.</p>
+              <button class="btn btn-navy js-view-report" data-report="Environmental Allergy &amp; IgE Panel" data-doctor="Dr. Daniel Brooks, MD" data-date="Oct 12, 2026" data-summary="<strong>Finding:</strong> Mildly positive reactivity to ragweed pollen and dust mites. Negative for mold and pet dander. Recommended nightly nasal saline rinse and Azelastine spray." style="width:100%; margin-top:auto;">View Report →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 07. ACTIVE CARE PLANS VIEW -->
+        <section class="dash-view" id="view-programs">
+          <div style="margin-bottom:24px;">
+            <h2 style="font-family:var(--font-heading); font-size:1.8rem;">Active ENT Care Plans</h2>
+            <p style="color:var(--text-muted);">Ongoing treatment protocols managed by your Meridian ENT specialists.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <span style="font-size:0.75rem; font-weight: 550; color:var(--coral-500); text-transform:uppercase;">Otology Care Plan</span>
+              <h3 class="card-title">Hearing &amp; Ear Canal Maintenance</h3>
+              <p class="card-desc">Routine 6-month otoscopic checkups and pure-tone audiometry monitoring.</p>
+              <div style="margin:20px 0; background:var(--bg-secondary); padding:16px; border-radius:var(--radius-sm);">
+                <div style="font-size:0.85rem;"><strong>Attending Physician:</strong> Dr. Maya Chen, MD</div>
+                <div style="font-size:0.85rem; margin-top:4px;"><strong>Next Scheduled Check:</strong> Nov 18, 2026 • 10:30 AM</div>
+              </div>
+              <button class="btn btn-secondary js-dash-book-btn" style="width:100%; margin-top:auto;">Schedule Follow-Up</button>
+            </div>
+
+            <div class="card">
+              <span style="font-size:0.75rem; font-weight: 550; color:var(--coral-500); text-transform:uppercase;">Rhinology Care Plan</span>
+              <h3 class="card-title">Allergic Rhinitis &amp; Sinus Protocol</h3>
+              <p class="card-desc">Daily intranasal corticosteroid therapy paired with seasonal allergy monitoring.</p>
+              <div style="margin:20px 0; background:var(--bg-secondary); padding:16px; border-radius:var(--radius-sm);">
+                <div style="font-size:0.85rem;"><strong>Attending Physician:</strong> Dr. Daniel Brooks, MD</div>
+                <div style="font-size:0.85rem; margin-top:4px;"><strong>Review Format:</strong> Telehealth Video • Nov 24</div>
+              </div>
+              <button class="btn btn-secondary js-dash-nav" data-view="homework" style="width:100%; margin-top:auto;">View Prescriptions</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 08. BILLING & INSURANCE VIEW -->
+        <section class="dash-view" id="view-payments">
+          <div style="margin-bottom:24px;">
+            <h2 style="font-family:var(--font-heading); font-size:1.8rem;">Billing &amp; Insurance</h2>
+            <p style="color:var(--text-muted);">Manage your HSA/credit card, insurance details, and itemized clinic receipts.</p>
+          </div>
+
+          <div class="card" style="margin-bottom:32px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+              <div>
+                <div style="font-size:0.75rem; font-weight: 550; color:var(--text-muted); text-transform:uppercase;">Primary Insurance &amp; Card</div>
+                <div style="font-family:var(--font-heading); font-size:1.4rem; color:var(--text-primary); margin:4px 0;">BlueCross Health • Visa •••• 4821</div>
+                <div style="font-size:0.85rem; color:var(--text-muted);">Member ID: #BC-849201 • HSA/FSA Eligible</div>
+              </div>
+              <button class="btn btn-navy" id="btnUpdatePayment">Update Payment Method</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" style="font-size:1.3rem; margin-bottom:16px;">Recent Clinic Statements</h3>
+            <div class="table-container">
+              <table class="dash-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Clinical Service</th>
+                    <th>Patient Co-Pay</th>
+                    <th>Status</th>
+                    <th>Receipt</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Nov 05, 2026</td>
+                    <td>Otology Consult &amp; Pure-Tone Audiogram</td>
+                    <td>$45.00</td>
+                    <td><span class="status-badge status-paid">Paid</span></td>
+                    <td><button class="btn btn-secondary" style="padding:4px 12px; font-size:0.8rem;" onclick="alert('Downloading itemized receipt PDF (Demo)')">Receipt</button></td>
+                  </tr>
+                  <tr>
+                    <td>Oct 19, 2026</td>
+                    <td>Flexible Nasal Endoscopy Evaluation</td>
+                    <td>$60.00</td>
+                    <td><span class="status-badge status-paid">Paid</span></td>
+                    <td><button class="btn btn-secondary" style="padding:4px 12px; font-size:0.8rem;" onclick="alert('Downloading itemized receipt PDF (Demo)')">Receipt</button></td>
+                  </tr>
+                  <tr>
+                    <td>Oct 12, 2026</td>
+                    <td>Environmental Allergy Panel</td>
+                    <td>$35.00</td>
+                    <td><span class="status-badge status-paid">Paid</span></td>
+                    <td><button class="btn btn-secondary" style="padding:4px 12px; font-size:0.8rem;" onclick="alert('Downloading itemized receipt PDF (Demo)')">Receipt</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 09. NOTIFICATIONS VIEW -->
+        <section class="dash-view" id="view-notifications">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:16px;">
+            <div>
+              <h2 style="font-family:var(--font-heading); font-size:1.8rem;">Notifications &amp; Clinical Alerts</h2>
+              <p style="color:var(--text-muted);">Appointment reminders, prescription refill updates, and newly uploaded reports.</p>
+            </div>
+            <button class="btn btn-secondary" id="btnMarkAllRead" style="font-size:0.85rem; padding:8px 16px;">Mark All As Read</button>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="card js-notif-item" style="border-inline-start:4px solid var(--coral-500);">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <span class="badge-dot"></span>
+                  <strong style="font-size:1rem;">Upcoming ENT Appointment</strong>
+                </div>
+                <span style="font-size:0.8rem; color:var(--text-muted);">Today 9:00 AM</span>
+              </div>
+              <p style="color:var(--text-muted); font-size:0.9rem; margin-top:8px;">Reminder: Your Otology &amp; Audiometry follow-up with Dr. Maya Chen is scheduled for Wednesday, Nov 18 at 10:30 AM.</p>
+              <button class="js-delete-notif" style="color:var(--coral-500); font-size:0.8rem; font-weight: 550; margin-top:10px;">Dismiss Notification</button>
+            </div>
+
+            <div class="card js-notif-item" style="border-inline-start:4px solid var(--navy-900);">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <span class="badge-dot"></span>
+                  <strong style="font-size:1rem;">New Audiogram Report Uploaded</strong>
+                </div>
+                <span style="font-size:0.8rem; color:var(--text-muted);">Nov 05</span>
+              </div>
+              <p style="color:var(--text-muted); font-size:0.9rem; margin-top:8px;">Dr. Maya Chen uploaded your Pure-Tone Audiogram &amp; Tympanometry report to Diagnostic Reports.</p>
+              <button class="js-delete-notif" style="color:var(--coral-500); font-size:0.8rem; font-weight: 550; margin-top:10px;">Dismiss Notification</button>
+            </div>
+
+            <div class="card js-notif-item">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:1rem;">Prescription Refill Approved</strong>
+                <span style="font-size:0.8rem; color:var(--text-muted);">Nov 02</span>
+              </div>
+              <p style="color:var(--text-muted); font-size:0.9rem; margin-top:8px;">Your Omeprazole 20mg prescription refill was transmitted to CVS Pharmacy #0412.</p>
+              <button class="js-delete-notif" style="color:var(--coral-500); font-size:0.8rem; font-weight: 550; margin-top:10px;">Dismiss Notification</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. PROFILE VIEW -->
+        <section class="dash-view" id="view-profile">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:16px;">
+            <div>
+              <h2 style="font-family:var(--font-heading); font-size:1.8rem;">Patient Profile &amp; Medical Info</h2>
+              <p style="color:var(--text-muted);">Manage contact details, preferred pharmacy, and insurance information.</p>
+            </div>
+            <button class="btn btn-primary" id="btnEditProfile">Edit Patient Profile →</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="card-title" style="font-size:1.3rem; margin-bottom:20px;">Patient Contact Details</h3>
+              <div style="display:flex; flex-direction:column; gap:14px; font-size:0.95rem;">
+                <div><span style="color:var(--text-muted);">Patient Full Name:</span><br/><strong>Sarah Morgan</strong></div>
+                <div><span style="color:var(--text-muted);">Email Address:</span><br/><strong>patient@example.com</strong></div>
+                <div><span style="color:var(--text-muted);">Phone Number:</span><br/><strong>+1 (555) 234-8900</strong></div>
+                <div><span style="color:var(--text-muted);">Home Address:</span><br/><strong>450 Beacon Street, Boston, MA</strong></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title" style="font-size:1.3rem; margin-bottom:20px;">Clinical &amp; Insurance Summary</h3>
+              <div style="display:flex; flex-direction:column; gap:14px; font-size:0.95rem;">
+                <div><span style="color:var(--text-muted);">Patient ID:</span><br/><strong>#ENT-4092</strong></div>
+                <div><span style="color:var(--text-muted);">Primary ENT Specialist:</span><br/><strong>Dr. Maya Chen, MD (Otology)</strong></div>
+                <div><span style="color:var(--text-muted);">Preferred Pharmacy:</span><br/><strong>CVS Pharmacy #0412 — Medical Plaza</strong></div>
+                <div><span style="color:var(--text-muted);">Insurance Status:</span><br/><span class="status-badge status-confirmed">BlueCross Active</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. HELP & SUPPORT VIEW -->
+        <section class="dash-view" id="view-support">
+          <div style="margin-bottom:24px;">
+            <h2 style="font-family:var(--font-heading); font-size:1.8rem;">Patient Support &amp; FAQs</h2>
+            <p style="color:var(--text-muted);">Find answers about appointments, prescription refills, and diagnostic reports or message our nurse desk.</p>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <h3 class="card-title" style="font-size:1.3rem; margin-bottom:20px;">Frequently Asked Questions</h3>
+              
+              <div class="accordion-item active">
+                <button class="accordion-header" type="button" aria-expanded="true">
+                  <span>How do I book or reschedule an ENT appointment?</span>
+                  <span>▼</span>
+                </button>
+                <div class="accordion-body">
+                  Click "+ Book New Appointment" on the Overview or Appointments tab to select your ENT specialist, date, and preferred time slot.
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button class="accordion-header" type="button" aria-expanded="false">
+                  <span>How do I request a prescription refill?</span>
+                  <span>▼</span>
+                </button>
+                <div class="accordion-body">
+                  Open the "Prescriptions" tab and click "Request Refill" next to any active medication. Refills are sent electronically to your pharmacy within 4 business hours.
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button class="accordion-header" type="button" aria-expanded="false">
+                  <span>When are audiograms and endoscopy reports available?</span>
+                  <span>▼</span>
+                </button>
+                <div class="accordion-body">
+                  Most in-office diagnostic reports are reviewed by your ENT physician and published to the "Diagnostic Reports" tab within 24 hours.
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Clinic Desk Form -->
+            <div class="card">
+              <h3 class="card-title" style="font-size:1.3rem; margin-bottom:16px;">Message Clinical Triage Desk</h3>
+              <form id="supportTicketForm" onsubmit="event.preventDefault(); alert('Message sent to Meridian ENT Nurse Triage Desk!'); this.reset();">
+                <div class="form-group">
+                  <label class="form-label">Inquiry Category</label>
+                  <select class="form-input">
+                    <option value="Appointment">Appointment Scheduling</option>
+                    <option value="Prescription">Prescription / Pharmacy Refill</option>
+                    <option value="Report">Diagnostic Report Question</option>
+                    <option value="Billing">Insurance &amp; Billing</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Message Details</label>
+                  <textarea class="form-input" rows="4" placeholder="How can our clinical team assist you?" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Send Message →</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Universal Reusable Dashboard Modal Overlay -->
+  <div class="modal-overlay" id="dashModal" aria-hidden="true">
+    <div class="modal-container">
+      <button class="modal-close js-modal-close">✕</button>
+      <h3 class="auth-title" id="dashModalTitle" style="font-size:1.5rem; margin-bottom:16px;">Patient Portal</h3>
+      <div id="dashModalBody"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

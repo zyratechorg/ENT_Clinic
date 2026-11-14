@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENT Services | Meridian ENT Clinic</title>
+  <meta name="description" content="Explore specialized ear, nose, and throat services including otology, audiology, sinus endoscopy, voice therapy, and pediatric ENT care." />
+  <link rel="icon" type="image/svg+xml" href="assets/newimage/favicon.svg" />
+  <script>
+    (function() {
+      var theme = localStorage.getItem('meridian_theme') || 'light';
+      var dir = localStorage.getItem('meridian_dir') || 'ltr';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('dir', dir);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Sticky Global Header -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" id="brandLogo">
+        <div class="logo-icon">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9.5 6.8A10.8 10.8 0 0 1 22.5 6.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.85"/><path d="M9.5 25.2A10.8 10.8 0 0 0 22.5 25.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.85"/><path d="M6.2 11.2C4.2 14 4.2 18 6.2 20.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M25.8 11.2C27.8 14 27.8 18 25.8 20.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M16 9.5L17.7 14.3L22.5 16L17.7 17.7L16 22.5L14.3 17.7L9.5 16L14.3 14.3Z" fill="#FFFFFF"/><circle cx="16" cy="16" r="1.7" fill="currentColor"/></svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">MERIDIAN ENT</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home 1</a></li>
+          <li><a href="home2.html" class="nav-link">Home 2</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link active">Services</a></li>
+          <li><a href="doctors.html" class="nav-link">Doctors</a></li>
+          <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="control-pill">
+          <button type="button" class="icon-circle-btn js-theme-toggle" aria-label="Toggle Theme" title="Toggle Light/Dark Theme">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+          <button type="button" class="icon-circle-btn js-rtl-toggle" aria-label="Toggle Direction" title="Toggle LTR/RTL Layout">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+          </button>
+          <a href="dashboard.html" class="icon-circle-btn" aria-label="Patient Portal Dashboard" title="Patient Portal Dashboard">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          </a>
+        </div>
+        <a href="login.html" class="btn btn-primary" id="navPortalCta">Patient Portal →</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open Navigation Menu">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Off-Canvas Drawer Navigation -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-content">
+      <div class="drawer-header">
+        <div class="brand-logo">
+          <div class="logo-icon"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9.5 6.8A10.8 10.8 0 0 1 22.5 6.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.85"/><path d="M9.5 25.2A10.8 10.8 0 0 0 22.5 25.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.85"/><path d="M6.2 11.2C4.2 14 4.2 18 6.2 20.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M25.8 11.2C27.8 14 27.8 18 25.8 20.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M16 9.5L17.7 14.3L22.5 16L17.7 17.7L16 22.5L14.3 17.7L9.5 16L14.3 14.3Z" fill="#FFFFFF"/><circle cx="16" cy="16" r="1.7" fill="currentColor"/></svg></div>
+          <span class="logo-name">MERIDIAN ENT</span>
+        </div>
+        <button class="drawer-close" id="drawerClose" aria-label="Close Navigation Menu">✕</button>
+      </div>
+      <ul class="drawer-links">
+        <li><a href="index.html" class="drawer-link">Home 1</a></li>
+        <li><a href="home2.html" class="drawer-link">Home 2</a></li>
+        <li><a href="about.html" class="drawer-link">About</a></li>
+        <li><a href="services.html" class="drawer-link">Services</a></li>
+        <li><a href="doctors.html" class="drawer-link">Doctors</a></li>
+        <li><a href="pricing.html" class="drawer-link">Pricing</a></li>
+        <li><a href="contact.html" class="drawer-link">Contact</a></li>
+      </ul>
+      <div class="drawer-controls">
+        <div class="control-pill">
+          <button type="button" class="icon-circle-btn js-theme-toggle" aria-label="Toggle Theme" title="Toggle Light/Dark Theme">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+          <button type="button" class="icon-circle-btn js-rtl-toggle" aria-label="Toggle Direction" title="Toggle LTR/RTL Layout">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+          </button>
+          <a href="dashboard.html" class="icon-circle-btn" aria-label="Patient Portal Dashboard" title="Patient Portal Dashboard">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          </a>
+        </div>
+        <a href="login.html" class="btn btn-primary" style="width: 100%;">Patient Portal →</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- SERVICES SECTION 01 — HERO -->
+    <section class="page-hero page-hero-programs" id="programsHero">
+      <div class="hero-bg-overlay"></div>
+      <div class="container">
+        <span class="section-tag hero-tag-dark">Clinical ENT Specialties</span>
+        <h1 class="hero-title">Comprehensive Care for Ear, Nose &amp; Throat Health.</h1>
+        <p class="hero-lead">Evidence-based diagnostics, minimally invasive office procedures, and personalized treatment plans for adults and children.</p>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION 02 — SPECIALTY FILTER -->
+    <section class="section" style="background:var(--bg-secondary);" id="programGradeSelector">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 32px;">
+          <h2 class="section-title">Select ENT Department</h2>
+          <p class="section-subtitle" style="margin-inline:auto;">Filter services by specialty to review diagnostic capabilities and treatment options.</p>
+        </div>
+
+        <div class="filter-tabs">
+          <button class="tab-btn js-pathway-tab active" data-category="all">All Services</button>
+          <button class="tab-btn js-pathway-tab" data-category="ear">Ear &amp; Hearing</button>
+          <button class="tab-btn js-pathway-tab" data-category="nose">Nose &amp; Sinus</button>
+          <button class="tab-btn js-pathway-tab" data-category="throat">Throat &amp; Voice</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="card js-pathway-card" data-category="ear">
+            <img src="assets/newimage/7.jpg" alt="Otology and hearing care consultation" style="width:100%; height:180px; object-fit:cover; border-radius:var(--radius-sm); margin-bottom:20px;" />
+            <span style="font-size:0.75rem; font-weight: 550; color:var(--coral-500); text-transform:uppercase;">Otology &amp; Balance</span>
+            <h3 class="card-title">Ear &amp; Hearing Disorders</h3>
+            <p class="card-desc">Pure-tone audiometry, gentle earwax microsuction, tinnitus therapy, vertigo evaluation, and tympanic membrane repair.</p>
+            <button class="btn btn-primary js-book-trigger" data-session="Ear &amp; Hearing Care" style="width:100%; margin-top:auto;">Book Ear Consult →</button>
+          </div>
+
+          <div class="card js-pathway-card" data-category="nose">
+            <img src="assets/newimage/6.jpg" alt="Nasal endoscopy and sinus care" style="width:100%; height:180px; object-fit:cover; border-radius:var(--radius-sm); margin-bottom:20px;" />
+            <span style="font-size:0.75rem; font-weight: 550; color:var(--coral-500); text-transform:uppercase;">Rhinology &amp; Allergy</span>
+            <h3 class="card-title">Sinus, Nasal &amp; Allergy Care</h3>
+            <p class="card-desc">Flexible nasal endoscopy, chronic sinusitis relief, septoplasty evaluation, allergy testing, and balloon sinuplasty.</p>
+            <button class="btn btn-primary js-book-trigger" data-session="Sinus &amp; Nasal Care" style="width:100%; margin-top:auto;">Book Sinus Consult →</button>
+          </div>
+
+          <div class="card js-pathway-card" data-category="throat">
+            <img src="assets/newimage/19.jpg" alt="Laryngoscopy and voice disorder evaluation" style="width:100%; height:180px; object-fit:cover; border-radius:var(--radius-sm); margin-bottom:20px;" />
+            <span style="font-size:0.75rem; font-weight: 550; color:var(--coral-500); text-transform:uppercase;">Laryngology &amp; Airway</span>
+            <h3 class="card-title">Throat, Voice &amp; Swallowing</h3>
+            <p class="card-desc">Videostroboscopy for hoarseness, tonsillitis care, acid reflux management, thyroid evaluation, and sleep apnea screening.</p>
+            <button class="btn btn-primary js-book-trigger" data-session="Throat &amp; Voice Care" style="width:100%; margin-top:auto;">Book Throat Consult →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION 03 — INTERACTIVE FILMSTRIP PROCEDURE EXPLORER -->
+    <section class="section" id="subjectExplorer">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 40px;">
+          <span class="section-tag">In-Office Diagnostics</span>
+          <h2 class="section-title">Core ENT Procedures Performed On-Site</h2>
+          <p class="section-subtitle" style="margin-inline:auto;">Select any procedure in the filmstrip below to preview our diagnostic suite, duration, and preparation.</p>
+        </div>
+
+        <div class="procedure-filmstrip-wrap" id="procedureFilmstrip">
+          <div class="procedure-stage-card" id="procedureStageCard">
+            <div class="procedure-stage-media">
+              <img id="procStageImg" src="assets/newimage/ent_diagnostic_suite.jpg" alt="Audiology &amp; Hearing" />
+              <span class="procedure-stage-pill" id="procStagePill">Sound-Treated Audiology Booth</span>
+            </div>
+            <div class="procedure-stage-body">
+              <span class="procedure-stage-kicker" id="procStageKicker">Procedure 01 · Otology</span>
+              <h3 class="procedure-stage-title" id="procStageTitle">Audiology &amp; Hearing</h3>
+              <p class="procedure-stage-desc" id="procStageDesc">Pure-tone audiograms, tympanometry, speech discrimination, and custom hearing aid fittings performed in our sound-treated diagnostic booth.</p>
+              <div class="procedure-meta-row">
+                <div class="procedure-meta-box">
+                  <span>Typical Duration</span>
+                  <strong id="procStageDuration">20–30 Minutes</strong>
+                </div>
+                <div class="procedure-meta-box">
+                  <span>Comfort &amp; Prep</span>
+                  <strong id="procStagePrep">Non-Invasive · No Prep</strong>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary js-book-trigger" id="procStageBookBtn" data-session="Audiology &amp; Hearing" style="align-self:flex-start;">Book This Procedure →</button>
+            </div>
+          </div>
+
+          <div class="procedure-filmstrip-bar" role="tablist" aria-label="ENT Procedures Filmstrip">
+            <button type="button" class="procedure-thumb-btn active" role="tab" aria-selected="true"
+              data-img="assets/newimage/ent_diagnostic_suite.jpg"
+              data-pill="Sound-Treated Audiology Booth"
+              data-kicker="Procedure 01 · Otology"
+              data-title="Audiology &amp; Hearing"
+              data-desc="Pure-tone audiograms, tympanometry, speech discrimination, and custom hearing aid fittings performed in our sound-treated diagnostic booth."
+              data-duration="20–30 Minutes"
+              data-prep="Non-Invasive · No Prep">
+              <img src="assets/newimage/ent_diagnostic_suite.jpg" alt="Audiology &amp; Hearing" />
+              <div class="procedure-thumb-meta">
+                <strong>Audiology &amp; Hearing</strong>
+                <span>20–30 Mins</span>
+              </div>
+            </button>
+
+            <button type="button" class="procedure-thumb-btn" role="tab" aria-selected="false"
+              data-img="assets/newimage/20.jpg"
+              data-pill="4K Fiberoptic Nasal Scope"
+              data-kicker="Procedure 02 · Rhinology"
+              data-title="Nasal Endoscopy"
+              data-desc="Painless fiberoptic visualization of nasal passages, turbinates, and sinus drainage pathways with live high-definition screen review."
+              data-duration="10–15 Minutes"
+              data-prep="Gentle Topical Spray">
+              <img src="assets/newimage/20.jpg" alt="Nasal Endoscopy" />
+              <div class="procedure-thumb-meta">
+                <strong>Nasal Endoscopy</strong>
+                <span>10–15 Mins</span>
+              </div>
+            </button>
+
+            <button type="button" class="procedure-thumb-btn" role="tab" aria-selected="false"
+              data-img="assets/newimage/10.jpg"
+              data-pill="HD Vocal Cord Stroboscopy"
+              data-kicker="Procedure 03 · Laryngology"
+              data-title="Laryngoscopy"
+              data-desc="High-definition vocal cord and laryngeal imaging for chronic hoarseness, voice strain, and swallowing evaluations."
+              data-duration="15 Minutes"
+              data-prep="Awake Office Exam">
+              <img src="assets/newimage/10.jpg" alt="Laryngoscopy" />
+              <div class="procedure-thumb-meta">
+                <strong>Laryngoscopy</strong>
+                <span>15 Mins</span>
+              </div>
+            </button>
+
+            <button type="button" class="procedure-thumb-btn" role="tab" aria-selected="false"
+              data-img="assets/newimage/16.jpg"
+              data-pill="Binocular Micro-Suction"
+              data-kicker="Procedure 04 · Ear Care"
+              data-title="Ear Microsuction"
+              data-desc="Gentle microscopic earwax removal and middle-ear fluid evaluation without messy water irrigation."
+              data-duration="10–15 Minutes"
+              data-prep="Immediate Relief">
+              <img src="assets/newimage/16.jpg" alt="Ear Microsuction" />
+              <div class="procedure-thumb-meta">
+                <strong>Ear Microsuction</strong>
+                <span>10–15 Mins</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION 04 — SPECIALIZED CLINICS -->
+    <section class="section section-tinted" id="enrichmentPrograms">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 48px;">
+          <span class="section-tag">Subspecialty Programs</span>
+          <h2 class="section-title">Dedicated ENT Specialty Clinics</h2>
+          <p class="section-subtitle" style="margin-inline:auto;">Focused multidisciplinary care for pediatric, allergy, and sleep-related airway conditions.</p>
+        </div>
+
+        <div class="clinic-directory">
+          <div class="clinic-directory-row">
+            <span class="clinic-directory-num">01</span>
+            <div class="clinic-directory-thumb">
+              <img src="assets/newimage/17.jpg" alt="Pediatric ENT Care" />
+            </div>
+            <div class="clinic-directory-info">
+              <span class="bento-specialty-kicker">Ages 1–17 · Family-Centered Care</span>
+              <h3 class="clinic-directory-title">Pediatric ENT Clinic</h3>
+              <p class="clinic-directory-desc">Gentle, child-friendly care for recurrent ear infections, enlarged tonsils &amp; adenoids, tongue-tie assessment, and pediatric hearing checks.</p>
+              <div class="clinic-panel-highlights">
+                <span>Ear Infections</span>
+                <span>Tonsil &amp; Adenoid Care</span>
+                <span>Pediatric Audiology</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary js-book-trigger clinic-directory-cta" data-session="Pediatric ENT Consultation">Book Pediatric Visit →</button>
+          </div>
+
+          <div class="clinic-directory-row">
+            <span class="clinic-directory-num">02</span>
+            <div class="clinic-directory-thumb">
+              <img src="assets/newimage/11.jpg" alt="Allergy and Sinus Relief" />
+            </div>
+            <div class="clinic-directory-info">
+              <span class="bento-specialty-kicker">Allergy &amp; Sinus Clinic</span>
+              <h3 class="clinic-directory-title">Allergy &amp; Immunotherapy</h3>
+              <p class="clinic-directory-desc">Targeted skin-prick testing, sublingual drops, and long-term relief for seasonal and perennial rhinitis.</p>
+              <div class="clinic-panel-highlights">
+                <span>Skin-Prick Testing</span>
+                <span>Sublingual Drops</span>
+                <span>Sinus Desensitization</span>
+              </div>
+            </div>
+            <button type="button" class="bento-card-btn js-book-trigger clinic-directory-cta" data-session="Allergy &amp; Immunotherapy">Book Allergy Consult →</button>
+          </div>
+
+          <div class="clinic-directory-row">
+            <span class="clinic-directory-num">03</span>
+            <div class="clinic-directory-thumb">
+              <img src="assets/newimage/14.jpg" alt="Snoring and Sleep Apnea Evaluation" />
+            </div>
+            <div class="clinic-directory-info">
+              <span class="bento-specialty-kicker">Sleep Airway Diagnostics</span>
+              <h3 class="clinic-directory-title">Snoring &amp; Sleep Airway Lab</h3>
+              <p class="clinic-directory-desc">Upper airway obstruction assessment, home sleep study coordination, and CPAP alternatives.</p>
+              <div class="clinic-panel-highlights">
+                <span>Airway Endoscopy</span>
+                <span>Home Sleep Study</span>
+                <span>CPAP Alternatives</span>
+              </div>
+            </div>
+            <button type="button" class="bento-card-btn js-book-trigger clinic-directory-cta" data-session="Snoring &amp; Sleep Airway Lab">Book Sleep Consult →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION — INTERACTIVE VISIT READINESS GUIDE -->
+    <section class="section" id="preVisitPrepSection">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 44px;">
+          <span class="section-tag">Patient Guidance</span>
+          <h2 class="section-title">Preparing for Your ENT Visit</h2>
+          <p class="section-subtitle" style="margin-inline:auto;">Tick off your preparation steps and preview what happens before, during, and after your visit.</p>
+        </div>
+
+        <div class="prep-widget" id="visitPrepWidget">
+          <div class="prep-sidebar">
+            <div class="prep-gauge-wrap">
+              <svg class="prep-gauge-svg" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="prep-gauge-track" cx="60" cy="60" r="50" />
+                <circle class="prep-gauge-fill" cx="60" cy="60" r="50" id="prepGaugeFill" />
+              </svg>
+              <div class="prep-gauge-center">
+                <strong id="prepGaugePct">33%</strong>
+                <span>Ready</span>
+              </div>
+            </div>
+            <h3 class="prep-sidebar-title">Visit Readiness</h3>
+            <p class="prep-sidebar-desc" id="prepGaugeText">2 of 6 steps completed. Click any item to mark it ready.</p>
+
+            <div class="prep-phase-tabs" role="tablist" aria-label="Visit Phases">
+              <button type="button" class="prep-phase-btn is-active" data-phase="all">All Phases (6)</button>
+              <button type="button" class="prep-phase-btn" data-phase="before">01 · Before Visit</button>
+              <button type="button" class="prep-phase-btn" data-phase="during">02 · In-Office</button>
+              <button type="button" class="prep-phase-btn" data-phase="after">03 · After-Visit</button>
+            </div>
+          </div>
+
+          <div class="prep-checklist-panel">
+            <button type="button" class="prep-check-row is-checked" data-phase-item="before" aria-pressed="true">
+              <span class="prep-check-box" aria-hidden="true">✓</span>
+              <span class="prep-check-copy">
+                <strong>Gather Prior Sinus CT Scans or Audiograms</strong>
+                <span>Upload digital files to the Patient Portal or bring disc/printed reports.</span>
+              </span>
+              <span class="prep-phase-pill">Before Visit</span>
+            </button>
+
+            <button type="button" class="prep-check-row is-checked" data-phase-item="before" aria-pressed="true">
+              <span class="prep-check-box" aria-hidden="true">✓</span>
+              <span class="prep-check-copy">
+                <strong>List Current Nasal Sprays &amp; Medications</strong>
+                <span>Include allergy drops, antibiotics, and pause antihistamines 72h before skin-prick testing.</span>
+              </span>
+              <span class="prep-phase-pill">Before Visit</span>
+            </button>
+
+            <button type="button" class="prep-check-row" data-phase-item="during" aria-pressed="false">
+              <span class="prep-check-box" aria-hidden="true">✓</span>
+              <span class="prep-check-copy">
+                <strong>Gentle Topical Numbing &amp; HD Endoscopy</strong>
+                <span>Quick comfort mist followed by live ear, nasal, or vocal video review on screen.</span>
+              </span>
+              <span class="prep-phase-pill">In-Office</span>
+            </button>
+
+            <button type="button" class="prep-check-row" data-phase-item="during" aria-pressed="false">
+              <span class="prep-check-box" aria-hidden="true">✓</span>
+              <span class="prep-check-copy">
+                <strong>Same-Visit Sound-Booth Audiometry</strong>
+                <span>Pure-tone hearing and tympanometry checks completed during your appointment.</span>
+              </span>
+              <span class="prep-phase-pill">In-Office</span>
+            </button>
+
+            <button type="button" class="prep-check-row" data-phase-item="after" aria-pressed="false">
+              <span class="prep-check-box" aria-hidden="true">✓</span>
+              <span class="prep-check-copy">
+                <strong>E-Prescriptions &amp; 24-Hour Portal Summary</strong>
+                <span>Prescriptions routed to your pharmacy with downloadable imaging notes within 24 hours.</span>
+              </span>
+              <span class="prep-phase-pill">After-Visit</span>
+            </button>
+
+            <button type="button" class="prep-check-row" data-phase-item="after" aria-pressed="false">
+              <span class="prep-check-box" aria-hidden="true">✓</span>
+              <span class="prep-check-copy">
+                <strong>Direct Care-Team Follow-Up Messaging</strong>
+                <span>Message your ENT specialist directly through the Patient Portal for recovery check-ins.</span>
+              </span>
+              <span class="prep-phase-pill">After-Visit</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" style="text-align: center;" id="programCta">
+      <div class="container">
+        <span class="section-tag">Schedule Care</span>
+        <h2 class="section-title">Unsure Which ENT Evaluation You Need?</h2>
+        <p class="section-subtitle" style="margin-inline:auto; margin-bottom:32px;">Book a general ENT consultation and our specialists will guide your diagnostic plan.</p>
+        <button class="btn btn-primary js-book-trigger" data-session="General ENT Consultation">Book ENT Consultation →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <div class="logo-icon">
+              <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9.5 6.8A10.8 10.8 0 0 1 22.5 6.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.85"/><path d="M9.5 25.2A10.8 10.8 0 0 0 22.5 25.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.85"/><path d="M6.2 11.2C4.2 14 4.2 18 6.2 20.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M25.8 11.2C27.8 14 27.8 18 25.8 20.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M16 9.5L17.7 14.3L22.5 16L17.7 17.7L16 22.5L14.3 17.7L9.5 16L14.3 14.3Z" fill="#FFFFFF"/><circle cx="16" cy="16" r="1.7" fill="currentColor"/></svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-name">MERIDIAN ENT</span>
+            </div>
+          </a>
+          <p>Board-certified ear, nose, and throat specialists offering comprehensive diagnostics, surgical care, and digital patient portal access.</p>
+          <span class="footer-badge">AAAHC Accredited · HIPAA-Compliant Care</span>
+          <div class="footer-social-links" style="margin-top:18px; display:flex; gap:10px;">
+            <a href="#" class="social-icon-btn" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" class="social-icon-btn" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="#" class="social-icon-btn" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.74a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24z"/></svg>
+            </a>
+            <a href="#" class="social-icon-btn" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="#" class="social-icon-btn" aria-label="Twitter">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home 1</a></li>
+            <li><a href="home2.html" class="footer-link">Home 2</a></li>
+            <li><a href="about.html" class="footer-link">About Clinic</a></li>
+            <li><a href="services.html" class="footer-link">ENT Services</a></li>
+            <li><a href="doctors.html" class="footer-link">Our Doctors</a></li>
+            <li><a href="pricing.html" class="footer-link">Pricing &amp; Plans</a></li>
+            <li><a href="contact.html" class="footer-link">Contact Clinic</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Patient Care</h4>
+          <ul class="footer-links">
+            <li><a href="login.html" class="footer-link">Patient Sign In</a></li>
+            <li><a href="register.html" class="footer-link">Register Patient</a></li>
+            <li><a href="dashboard.html" class="footer-link">Dashboard Overview</a></li>
+            <li><a href="dashboard.html" class="footer-link">Book Appointments</a></li>
+            <li><a href="dashboard.html" class="footer-link">Prescriptions &amp; Reports</a></li>
+            <li><a href="pricing.html" class="footer-link">Insurance &amp; Billing</a></li>
+            <li><a href="contact.html" class="footer-link">24/7 Triage Support</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Visit &amp; Hours</h4>
+          <div class="footer-contact-list">
+            <span>420 Meridian Medical Plaza, Suite 300</span>
+            <span>Main Desk: (555) 234-8900</span>
+            <span>24/7 ENT Triage: (555) 234-8910</span>
+            <span>care@meridianentclinic.com</span>
+          </div>
+          <div class="footer-hours">
+            <div><strong>Mon–Sat:</strong> 8:00 AM – 7:00 PM</div>
+            <div><strong>Sun:</strong> On-Call ENT Triage</div>
+          </div>
+          <button type="button" class="footer-cta-link js-book-trigger" data-session="Same-Day ENT Consultation">Book Same-Day Visit →</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Meridian ENT Clinic. All rights reserved.</div>
+        <div class="footer-legal-links">
+          <a href="about.html">HIPAA Privacy Notice</a>
+          <a href="contact.html">Patient Rights</a>
+          <a href="services.html">Clinical Standards</a>
+          <a href="pricing.html">Billing Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Universal Reusable Modal -->
+  <div class="modal-overlay" id="globalModal" aria-hidden="true">
+    <div class="modal-container">
+      <button class="modal-close js-modal-close" aria-label="Close modal">✕</button>
+      <h3 class="auth-title" id="modalTitle" style="font-size:1.6rem; margin-bottom:16px;">Book Appointment</h3>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      const widget = document.getElementById('visitPrepWidget');
+      if (!widget) return;
+      const rows = Array.from(widget.querySelectorAll('.prep-check-row'));
+      const phaseBtns = Array.from(widget.querySelectorAll('.prep-phase-btn'));
+      const gaugeFill = document.getElementById('prepGaugeFill');
+      const gaugePct = document.getElementById('prepGaugePct');
+      const gaugeText = document.getElementById('prepGaugeText');
+      const circumference = 2 * Math.PI * 50;
+
+      function updateGauge() {
+        const done = rows.filter((r) => r.classList.contains('is-checked')).length;
+        const total = rows.length;
+        const pct = Math.round((done / total) * 100);
+        if (gaugeFill) {
+          gaugeFill.style.strokeDasharray = circumference;
+          gaugeFill.style.strokeDashoffset = circumference - (pct / 100) * circumference;
+        }
+        if (gaugePct) gaugePct.textContent = pct + '%';
+        if (gaugeText) {
+          gaugeText.textContent = done === total
+            ? 'All ' + total + ' steps checked — you are ready for your ENT visit!'
+            : done + ' of ' + total + ' steps completed. Click any item to mark it ready.';
+        }
+      }
+
+      rows.forEach((row) => {
+        row.addEventListener('click', () => {
+          const checked = row.classList.toggle('is-checked');
+          row.setAttribute('aria-pressed', checked ? 'true' : 'false');
+          updateGauge();
+        });
+      });
+
+      phaseBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const phase = btn.getAttribute('data-phase');
+          phaseBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          rows.forEach((r) => {
+            const match = phase === 'all' || r.getAttribute('data-phase-item') === phase;
+            r.hidden = !match;
+          });
+        });
+      });
+
+      updateGauge();
+    })();
+  </script>
+</body>
+</html>
